@@ -1,0 +1,29 @@
+// Design tokens as CSS variables. Colours come from the Figma variables (names in comments).
+// Only shared tokens go here; values used by a single component belong in its .component.scss.
+
+:root {
+  // Colours
+  --color-ink: #171717; // Secondary
+  --color-accent: #432dd7; // Secondary 2
+  --color-muted: #99a1af; // Secondary Text
+  --color-muted-strong: #4a5565; // Secondary Text 2
+  --color-surface-muted: #d1d5dc; // Secondary Gray
+  --color-white: #fff;
+
+  // Fonts
+  --font-sans:
+    ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+    'Noto Color Emoji';
+  --font-alt: 'Fira Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace; // counts, IDs, technical values
+
+  // Shape & motion
+  --radius-item: 5px;
+  --radius-sm: 0.25rem;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 150ms;
+
+  // Fluid layout: clamp(min, fluid, max) scales with the viewport but stays within readable
+  // bounds. Never size text with bare vw (breaks browser zoom). Reference: 1440×1024 (Figma).
+  --space-gutter: clamp(1rem, 0.25rem + 1.25vw, 1.5rem); // shell/page padding: 16px → 22px → 24px
+}

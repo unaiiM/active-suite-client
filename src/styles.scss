@@ -1,0 +1,11 @@
+// Global styles: fonts, tokens, reset and shared classes.
+// Component-only styles live in each component's .component.scss.
+
+// Fonts (self-hosted from npm)
+@use '@fontsource-variable/inter';
+@use '@fontsource-variable/geist';
+@use '@fontsource/fira-sans/400.css' as fira-sans;
+@use '@fontsource-variable/jetbrains-mono';
+
+@use 'styles/tokens';
+@use 'styles/reset';

@@ -1,0 +1,56 @@
+@use 'mixins' as *;
+
+:host {
+  display: flex;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--color-white);
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: tint(--color-ink, 40%);
+
+  @include up(lg) {
+    display: none;
+  }
+}
+
+// Off-canvas drawer below lg, static column from lg up.
+.sidebar {
+  position: fixed;
+  inset-block: 0;
+  left: 0;
+  z-index: 40;
+  visibility: hidden;
+  translate: -100% 0;
+  transition:
+    translate 200ms var(--ease),
+    visibility 200ms var(--ease);
+
+  &--open {
+    visibility: visible;
+    translate: 0 0;
+  }
+
+  @include up(lg) {
+    position: static;
+    visibility: visible;
+    translate: none;
+  }
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+
+  &__content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+}

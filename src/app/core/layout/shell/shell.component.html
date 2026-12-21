@@ -1,0 +1,14 @@
+<!-- Backdrop for the off-canvas sidebar on small screens. -->
+@if (layout.sidebarOpen()) {
+  <div class="backdrop" aria-hidden="true" (click)="layout.closeSidebar()"></div>
+}
+
+<app-sidebar id="app-sidebar" class="sidebar" [class.sidebar--open]="layout.sidebarOpen()" />
+
+<div class="main">
+  <app-header [pageTitle]="pageTitle()" />
+
+  <main class="main__content">
+    <router-outlet />
+  </main>
+</div>

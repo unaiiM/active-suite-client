@@ -1,0 +1,33 @@
+<!-- Mobile-only menu toggle (not in the desktop design). -->
+<button
+  type="button"
+  class="icon-button icon-button--menu"
+  aria-controls="app-sidebar"
+  [attr.aria-expanded]="layout.sidebarOpen()"
+  aria-label="Toggle navigation"
+  (click)="layout.toggleSidebar()"
+>
+  <img class="icon" src="icons/menu.svg" alt="" />
+</button>
+
+<h1 class="page-title">{{ pageTitle() }}</h1>
+
+<!-- Page-specific toolbar content (search, filters, ...). -->
+<div class="toolbar">
+  <ng-content />
+</div>
+
+<div class="actions">
+  <button type="button" class="icon-button" aria-label="Notifications">
+    <img class="icon" src="icons/bell.svg" alt="" />
+  </button>
+
+  <button type="button" class="account" [attr.aria-label]="'Account: ' + userName()">
+    <span class="account__avatar">
+      <span class="account__avatar-icon">
+        <img src="icons/user.svg" width="14.583" height="17.917" alt="" />
+      </span>
+    </span>
+    <span class="account__name">{{ userName() }}</span>
+  </button>
+</div>

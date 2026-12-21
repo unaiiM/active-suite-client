@@ -1,0 +1,113 @@
+@use 'mixins' as *;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  // 240px → 266px at 1440px (Figma) → 288px; never wider than 85% of a phone screen.
+  width: clamp(15rem, 2rem + 16vw, 18rem);
+  max-width: 85vw;
+  border-right: 1px solid var(--color-muted);
+  background: var(--color-white);
+}
+
+.sidebar__top {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: space(2);
+  padding: space(5);
+  border-radius: var(--radius-item);
+  @include focus-ring(-2px);
+
+  &__logo {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: space(10);
+    height: space(10);
+  }
+
+  &__name {
+    @include text(base);
+    font-weight: 700;
+  }
+}
+
+.nav {
+  min-height: 0;
+  overflow-y: auto;
+  padding-inline: space(3);
+  // Tightens on short screens.
+  padding-block: clamp(0.5rem, 2dvh, 1.5rem);
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.35rem, 1dvh, 0.6rem);
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: space(4);
+    padding: space(2) space(3);
+    border-radius: var(--radius-item);
+    color: var(--color-ink);
+    font-family: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+    @include text(sm);
+    font-weight: 400;
+    transition:
+      color var(--duration-fast) var(--ease),
+      background-color var(--duration-fast) var(--ease);
+    @include focus-ring(2px);
+
+    &:not(.nav__link--active) {
+      @include hover {
+        background-color: tint(--color-surface-muted, 40%);
+      }
+    }
+
+    &--active {
+      background-color: var(--color-accent);
+      color: var(--color-white);
+      box-shadow:
+        0 1px 3px 0 tint(--color-accent, 25%),
+        0 1px 2px -1px tint(--color-accent, 25%);
+    }
+  }
+
+  &__icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: space(5);
+    height: space(5);
+
+    .icon {
+      display: block;
+      width: auto;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transition: filter var(--duration-fast) var(--ease);
+
+      &--inverse {
+        filter: brightness(0) invert(1);
+      }
+    }
+  }
+
+  &__label {
+    line-height: 1.25rem;
+  }
+}

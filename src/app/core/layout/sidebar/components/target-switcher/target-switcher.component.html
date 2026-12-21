@@ -1,0 +1,22 @@
+@if (activeTarget(); as target) {
+  <div class="card">
+    <div class="card__badge">
+      <img src="icons/target.svg" width="26" height="25.934" alt="" />
+    </div>
+    <div class="card__text">
+      <p class="card__name">{{ target.name }}</p>
+      <p class="card__meta">{{ nodeCountLabel() }}</p>
+    </div>
+    <button
+      type="button"
+      class="card__leave"
+      aria-label="Leave target"
+      title="Leave target"
+      (click)="leaveTarget()"
+    >
+      <img class="icon" src="icons/exit.svg" alt="" />
+    </button>
+  </div>
+} @else {
+  <p class="empty">No target selected</p>
+}

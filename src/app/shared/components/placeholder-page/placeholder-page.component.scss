@@ -1,0 +1,25 @@
+@use 'mixins' as *;
+
+:host {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: var(--space-gutter);
+}
+
+.placeholder {
+  max-width: 24rem;
+  text-align: center;
+
+  &__title {
+    @include text(sm);
+    font-weight: 500;
+  }
+
+  &__text {
+    margin-top: space(1);
+    color: var(--color-muted);
+    @include text(xs);
+  }
+}

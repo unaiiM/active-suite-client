@@ -1,0 +1,73 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+  padding: space(2.5);
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: space(2.5);
+  padding: space(2.5);
+  border-radius: 10px;
+
+  &__badge {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    padding: space(1.5);
+    border-radius: var(--radius-sm);
+    background: var(--color-ink);
+  }
+
+  &__text {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--font-alt);
+  }
+
+  &__name {
+    @include truncate;
+    font-size: 0.75rem;
+    line-height: 1.125rem;
+  }
+
+  &__meta {
+    @include truncate;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.125rem;
+  }
+
+  &__leave {
+    padding: space(1);
+    border-radius: var(--radius-item);
+    transition: background-color var(--duration-fast) var(--ease);
+    @include focus-ring;
+
+    .icon {
+      display: block;
+      flex-shrink: 0;
+      width: auto;
+      max-width: none;
+      height: 1.125rem;
+    }
+
+    @include hover {
+      background-color: tint(--color-surface-muted, 50%);
+    }
+
+    @include touch {
+      padding: space(2.5);
+    }
+  }
+}
+
+.empty {
+  padding: space(2.5);
+  color: var(--color-muted);
+  @include text(xs);
+}

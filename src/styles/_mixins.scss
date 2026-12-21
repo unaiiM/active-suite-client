@@ -1,0 +1,79 @@
+// Shared SCSS helpers. Output no CSS by themselves, so any component can import them:
+//   @use 'mixins' as *;
+// (resolved through stylePreprocessorOptions.includePaths in angular.json)
+
+@use 'sass:list';
+@use 'sass:map';
+
+// ── Spacing ──────────────────────────────────────────────────────────────────
+// 4px scale: space(1) = 4px, space(2.5) = 10px, space(5) = 20px.
+@function space($steps) {
+  @return $steps * 0.25rem;
+}
+
+// ── Breakpoints (mobile-first) ───────────────────────────────────────────────
+$breakpoints: (
+  sm: 40rem, // 640px
+  md: 48rem, // 768px
+  lg: 64rem, // 1024px: sidebar becomes static
+  xl: 80rem, // 1280px
+);
+
+@mixin up($name) {
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+// ── Interaction ──────────────────────────────────────────────────────────────
+// Hover only on devices that can hover (avoids sticky hover on touch screens).
+@mixin hover {
+  @media (hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+// Touch screens: use for bigger tap targets.
+@mixin touch {
+  @media (pointer: coarse) {
+    @content;
+  }
+}
+
+@mixin focus-ring($offset: 0) {
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: $offset;
+  }
+}
+
+// ── Text ─────────────────────────────────────────────────────────────────────
+$text-sizes: (
+  xs: (0.75rem, calc(0.675rem + 0.15vw), 0.8125rem, 1rem),
+  sm: (0.875rem, calc(0.65rem + 0.25vw), 1rem, 1.25rem),
+  base: (1rem, calc(0.875rem + 0.25vw), 1.125rem, 1.5rem),
+  lg: (1.125rem, calc(1rem + 0.3vw), 1.375rem, 1.5rem),
+);
+
+@mixin text($size) {
+  $values: map.get($text-sizes, $size);
+  font-size: clamp(
+    list.nth($values, 1),
+    list.nth($values, 2),
+    list.nth($values, 3)
+  );
+  line-height: list.nth($values, 4);
+}
+
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Translucent version of a colour token, e.g. tint(--color-surface-muted, 50%).
+@function tint($token, $amount) {
+  @return color-mix(in srgb, var($token) $amount, transparent);
+}

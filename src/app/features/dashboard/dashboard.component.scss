@@ -120,16 +120,16 @@
 
   &__content {
     display: grid;
-    flex: 1;
+    align-content: space-evenly;
     gap: space(1);
     min-width: 0;
+    height: 100%;
 
     strong {
       font-family: var(--font-mono);
       font-size: clamp(1.75rem, 1.5rem + 0.75vw, 2.25rem);
       line-height: 1.1;
       font-weight: 500;
-      margin-bottom: space(1);
     }
 
     span {
